@@ -313,6 +313,16 @@
           "minecraft:closed_eyeblossom"
         ]
       }
+    },
+    "biomepreserves:barren_land": {
+      "top": "minecraft:coarse_dirt",
+      "under": "minecraft:dirt",
+      "patch": "minecraft:rooted_dirt",
+      "plants": [
+        "minecraft:air",
+        "minecraft:air",
+        "minecraft:dead_bush"
+      ]
     }
   }
 }

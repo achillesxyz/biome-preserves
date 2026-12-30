@@ -4,9 +4,11 @@ A NeoForge mod for Minecraft 1.21.1. Jar a biome, carry it home, and open the li
 
 ## How it works
 
-1. Place an empty Preserve Jar and right-click it to collect the biome around it. The land isn't harmed.
+1. Place an empty Preserve Jar and right-click it to draw out the biome around it. The land dies and becomes Barren Land: the ground dries up, plants vanish and trees lose their leaves.
 2. Place the filled jar somewhere else and open it. The biome spreads outward one ring at a time, changing natural ground, snow and small plants.
-3. The jar refills with the biome it replaced, so you can switch it back.
+3. The jar refills with the biome it replaced, so you can switch it back. Spread over Barren Land, it revives the land and the jar ends up empty.
+
+Don't break a jar while it's open, or the biome is lost. Set `barrenLand` to `false` in the config to collect biomes without harming the land.
 
 A redstone signal also opens jars.
 
@@ -27,6 +29,7 @@ Biomes from other mods work automatically. The Pale Garden and Dappled Forest fr
 - `data/biomepreserves/tags/worldgen/biome/cannot_be_jarred.json`: biomes jars can't hold
 - `data/biomepreserves/tags/worldgen/biome/protected.json`: biomes that can't be jarred or replaced
 - `data/biomepreserves/tags/block/convertible.json`: ground blocks a spreading biome may change
+- `data/biomepreserves/tags/block/wild_plants.json`: extra plants that die when a biome is collected
 
 ## Building
 

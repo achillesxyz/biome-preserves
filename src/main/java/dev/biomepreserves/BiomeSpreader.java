@@ -13,9 +13,12 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.FallingBlock;
+import net.minecraft.world.level.block.VineBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -23,6 +26,7 @@ import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.synth.PerlinSimplexNoise;
 import net.neoforged.neoforge.common.Tags;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -50,20 +54,26 @@ public final class BiomeSpreader {
                 center.getX() + radius + 1, center.getZ() + radius + 1);
     }
 
-    public static void spreadRing(ServerLevel level, BlockPos center, Holder<Biome> biome, ResourceKey<Biome> replaced, int ring) {
+    /**
+     * Moves the biome out by one block.
+     *
+     * @param drain true when a jar is collecting. Only land of the collected biome dies, so a jar beside a river
+     *              leaves the river alone.
+     */
+    public static void spreadRing(ServerLevel level, BlockPos center, Holder<Biome> biome, ResourceKey<Biome> replaced, int ring, boolean drain) {
         boolean fromCave = level.registryAccess().registryOrThrow(Registries.BIOME)
                 .getHolder(replaced).map(h -> h.is(Tags.Biomes.IS_CAVE)).orElse(false);
         boolean cave = fromCave || biome.is(Tags.Biomes.IS_CAVE);
         int minY = center.getY() - (cave ? CAVE_REACH : JarConfig.BLOCKS_BELOW.get());
         int maxY = center.getY() + (cave ? CAVE_REACH : JarConfig.BLOCKS_ABOVE.get());
 
-        changeBiome(level, center, biome, ring, minY, maxY, cave);
+        changeBiome(level, center, biome, drain ? replaced : null, ring, minY, maxY, cave);
         if (!cave && JarConfig.CHANGE_GROUND.get()) {
-            changeGround(level, center, biome, ring, minY, maxY);
+            changeGround(level, center, biome, drain ? replaced : null, ring, minY, maxY);
         }
     }
 
-    private static void changeBiome(ServerLevel level, BlockPos center, Holder<Biome> biome, int radius, int minY, int maxY, boolean replaceCaves) {
+    private static void changeBiome(ServerLevel level, BlockPos center, Holder<Biome> biome, @Nullable ResourceKey<Biome> only, int radius, int minY, int maxY, boolean replaceCaves) {
         List<ChunkAccess> changed = new ArrayList<>();
         for (int cx = SectionPos.blockToSectionCoord(center.getX() - radius); cx <= SectionPos.blockToSectionCoord(center.getX() + radius); cx++) {
             for (int cz = SectionPos.blockToSectionCoord(center.getZ() - radius); cz <= SectionPos.blockToSectionCoord(center.getZ() + radius); cz++) {
@@ -72,6 +82,7 @@ public final class BiomeSpreader {
                 chunk.fillBiomesFromNoise((qx, qy, qz, sampler) -> {
                     Holder<Biome> current = chunk.getNoiseBiome(qx, qy, qz);
                     if (qy < QuartPos.fromBlock(minY) || qy > QuartPos.fromBlock(maxY) || !cellInside(center, qx, qz, radius)
+                            || only != null && !current.is(only)
                             || current.is(biome) || current.is(BiomePreserves.PROTECTED)
                             || !replaceCaves && current.is(Tags.Biomes.IS_CAVE)) {
                         return current;
@@ -100,7 +111,7 @@ public final class BiomeSpreader {
         return dx * dx + dz * dz <= radius * radius;
     }
 
-    private static void changeGround(ServerLevel level, BlockPos center, Holder<Biome> biome, int ring, int minY, int maxY) {
+    private static void changeGround(ServerLevel level, BlockPos center, Holder<Biome> biome, @Nullable ResourceKey<Biome> only, int ring, int minY, int maxY) {
         BiomeSurface surface = biome.getData(BiomePreserves.SURFACES);
         for (int dx = -ring; dx <= ring; dx++) {
             for (int dz = -ring; dz <= ring; dz++) {
@@ -109,6 +120,13 @@ public final class BiomeSpreader {
                     continue;
                 }
                 BlockPos ground = findGround(level, center, center.getX() + dx, center.getZ() + dz, minY, maxY);
+                if (ground != null && only != null) {
+                    Holder<Biome> current = storedBiome(level, ground);
+                    if (!current.is(only) && !current.is(biome)) {
+                        continue;
+                    }
+                    killPlants(level, ground);
+                }
                 if (ground != null) {
                     if (surface != null) {
                         replaceGround(level, ground, surface);
@@ -138,7 +156,7 @@ public final class BiomeSpreader {
             }
             boolean plant = state.getFluidState().isEmpty() && (state.isAir() || state.canBeReplaced()
                     || state.is(BlockTags.LEAVES) || state.is(BlockTags.LOGS) || state.is(Blocks.SNOW)
-                    || state.is(BlockTags.FLOWERS) || state.is(BlockTags.SAPLINGS) || state.is(Blocks.CACTUS)
+                    || isWildPlant(state) || state.is(Blocks.CACTUS)
                     || state.getBlock() instanceof PreserveJarBlock);
             if (!plant && !roofed) {
                 return null;
@@ -168,6 +186,37 @@ public final class BiomeSpreader {
         if (!plant.isAir() && !plant.canSurvive(level, above)) {
             // Tufts of grass just vanish. Anything a player may have planted drops.
             level.destroyBlock(above, !plant.canBeReplaced());
+        }
+    }
+
+    private static boolean isWildPlant(BlockState state) {
+        return state.getBlock() instanceof BushBlock || state.getBlock() instanceof VineBlock
+                || state.is(BlockTags.FLOWERS) || state.is(BlockTags.SAPLINGS) || state.is(BiomePreserves.WILD_PLANTS);
+    }
+
+    /** Clears wild plants and natural leaves above the ground. Leaves placed by a player are marked persistent and stay. */
+    private static void killPlants(ServerLevel level, BlockPos ground) {
+        int top = Math.min(ground.getY() + MAX_CANOPY,
+                Math.max(ground.getY() + 2, level.getHeight(Heightmap.Types.MOTION_BLOCKING, ground.getX(), ground.getZ())));
+        BlockPos.MutableBlockPos pos = ground.mutable();
+        for (int y = ground.getY() + 1; y <= top; y++) {
+            pos.setY(y);
+            BlockState state = level.getBlockState(pos);
+            boolean dies;
+            if (state.isAir() || state.is(Blocks.DEAD_BUSH) || !state.getFluidState().isEmpty()) {
+                dies = false;
+            } else if (state.hasProperty(BlockStateProperties.PERSISTENT)) {
+                dies = !state.getValue(BlockStateProperties.PERSISTENT);
+            } else {
+                dies = isWildPlant(state) || state.is(Blocks.SNOW);
+            }
+            if (dies) {
+                // No neighbour updates, so that nothing drops.
+                level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+            } else if (!state.isAir() && !state.is(BlockTags.LOGS) && !state.is(BlockTags.LEAVES)
+                    && !(state.getBlock() instanceof PreserveJarBlock) && !state.is(Blocks.DEAD_BUSH) && !state.canBeReplaced()) {
+                return; // Something else is in the way, so whatever is above it isn't growing here.
+            }
         }
     }
 

@@ -4,6 +4,7 @@
     "#minecraft:is_nether",
     "#minecraft:is_end",
     "#c:is_nether",
-    "#c:is_end"
+    "#c:is_end",
+    "biomepreserves:barren_land"
   ]
 }

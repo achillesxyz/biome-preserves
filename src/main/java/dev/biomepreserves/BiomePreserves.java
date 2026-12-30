@@ -30,12 +30,18 @@ import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 public class BiomePreserves {
     public static final String MOD_ID = "biomepreserves";
 
+    /** What is left of the land after its biome has been collected. */
+    public static final ResourceKey<Biome> BARREN_LAND = ResourceKey.create(Registries.BIOME, id("barren_land"));
+
     /** Biomes that can be neither collected nor overwritten. */
     public static final TagKey<Biome> PROTECTED = TagKey.create(Registries.BIOME, id("protected"));
     /** Biomes that a jar can't hold. A jar can still spread another biome over them. */
     public static final TagKey<Biome> CANNOT_BE_JARRED = TagKey.create(Registries.BIOME, id("cannot_be_jarred"));
     /** Natural ground that a spreading biome is allowed to turn into its own ground. */
     public static final TagKey<Block> CONVERTIBLE = TagKey.create(Registries.BLOCK, id("convertible"));
+
+    /** Extra wild plants, on top of the ones the game already groups together. They don't block a spreading biome. */
+    public static final TagKey<Block> WILD_PLANTS = TagKey.create(Registries.BLOCK, id("wild_plants"));
 
     /** Which ground and plants each biome brings with it. Editable by datapacks. */
     public static final DataMapType<Biome, BiomeSurface> SURFACES = DataMapType

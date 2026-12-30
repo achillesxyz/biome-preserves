@@ -77,7 +77,8 @@ public class PreserveJarBlockEntity extends BlockEntity {
             }
         }
         if (contents == null && here.is(BiomePreserves.CANNOT_BE_JARRED)) {
-            fail(player, Component.translatable("message.biomepreserves.cannot_be_jarred"));
+            fail(player, Component.translatable(here.is(BiomePreserves.BARREN_LAND)
+                    ? "message.biomepreserves.barren" : "message.biomepreserves.cannot_be_jarred"));
             return;
         }
         replaced = hereKey;
@@ -99,7 +100,8 @@ public class PreserveJarBlockEntity extends BlockEntity {
             jar.update(jar.contents != null, false);
             return;
         }
-        if (jar.contents == null) {
+        boolean collecting = jar.contents == null;
+        if (collecting && !JarConfig.BARREN_LAND.get()) {
             if (++jar.ticks >= JarConfig.COLLECT_TICKS.get()) {
                 jar.finish(jar.replaced);
             }
@@ -110,7 +112,8 @@ public class PreserveJarBlockEntity extends BlockEntity {
         int perBlock = JarConfig.TICKS_PER_BLOCK.get();
         if (jar.ticks % perBlock == 0) {
             int ring = jar.ticks / perBlock;
-            Holder<Biome> biome = server.registryAccess().registryOrThrow(Registries.BIOME).getHolder(jar.contents).orElse(null);
+            Holder<Biome> biome = server.registryAccess().registryOrThrow(Registries.BIOME)
+                    .getHolder(collecting ? BiomePreserves.BARREN_LAND : jar.contents).orElse(null);
             if (biome == null) {
                 jar.finish(jar.contents);
                 return;
@@ -118,11 +121,15 @@ public class PreserveJarBlockEntity extends BlockEntity {
             if (!BiomeSpreader.isLoaded(server, pos, ring)) {
                 return; // Wait here until the land ahead is loaded.
             }
-            BiomeSpreader.spreadRing(server, pos, biome, jar.replaced, ring);
+            BiomeSpreader.spreadRing(server, pos, biome, jar.replaced, ring, collecting);
             if (ring % 3 == 0) {
                 jar.play(SoundEvents.AZALEA_LEAVES_PLACE, 0.8F + server.random.nextFloat() * 0.4F);
             }
             if (ring >= jar.radius()) {
+                if (collecting) {
+                    jar.finish(jar.replaced);
+                    return;
+                }
                 boolean keep = JarConfig.KEEP_OLD_BIOME.get() && server.registryAccess().registryOrThrow(Registries.BIOME)
                         .getHolder(jar.replaced).map(old -> !old.is(BiomePreserves.CANNOT_BE_JARRED)).orElse(false);
                 jar.finish(keep ? jar.replaced : null);
@@ -191,7 +198,8 @@ public class PreserveJarBlockEntity extends BlockEntity {
     @Override
     protected void collectImplicitComponents(DataComponentMap.Builder builder) {
         super.collectImplicitComponents(builder);
-        if (contents != null) {
+        // Breaking an open jar spills its biome. Otherwise a biome could be copied by breaking the jar halfway.
+        if (contents != null && !isWorking()) {
             builder.set(BiomePreserves.BIOME.get(), contents);
         }
     }

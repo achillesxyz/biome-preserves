@@ -7,6 +7,7 @@ public final class JarConfig {
     public static final ModConfigSpec.IntValue LARGE_RADIUS;
     public static final ModConfigSpec.IntValue TICKS_PER_BLOCK;
     public static final ModConfigSpec.IntValue COLLECT_TICKS;
+    public static final ModConfigSpec.BooleanValue BARREN_LAND;
     public static final ModConfigSpec.IntValue BLOCKS_BELOW;
     public static final ModConfigSpec.IntValue BLOCKS_ABOVE;
     public static final ModConfigSpec.BooleanValue CHANGE_GROUND;
@@ -22,7 +23,9 @@ public final class JarConfig {
                 .defineInRange("largeRadius", 20, 4, 64);
         TICKS_PER_BLOCK = b.comment("Ticks the spreading biome takes to move out by one block. 20 ticks is one second.")
                 .defineInRange("ticksPerBlock", 8, 1, 1200);
-        COLLECT_TICKS = b.comment("Ticks an empty jar takes to collect a biome.")
+        BARREN_LAND = b.comment("Collecting a biome drains the land, leaving it barren. If false, the land is not harmed.")
+                .define("barrenLand", true);
+        COLLECT_TICKS = b.comment("Ticks an empty jar takes to collect a biome. Only used when barrenLand is false.")
                 .defineInRange("collectTicks", 60, 1, 12000);
         BLOCKS_BELOW = b.comment("How far below the jar the biome changes. Cave biomes always use 16 above and below.")
                 .defineInRange("blocksBelow", 16, 0, 384);
