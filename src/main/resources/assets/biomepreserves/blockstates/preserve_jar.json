@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "filled=false,open=false": {
+      "model": "biomepreserves:block/preserve_jar"
+    },
+    "filled=false,open=true": {
+      "model": "biomepreserves:block/preserve_jar_open"
+    },
+    "filled=true,open=false": {
+      "model": "biomepreserves:block/preserve_jar_filled"
+    },
+    "filled=true,open=true": {
+      "model": "biomepreserves:block/preserve_jar_filled_open"
+    }
+  }
+}

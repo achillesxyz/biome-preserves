@@ -1,0 +1,22 @@
+{
+  "itemGroup.biomepreserves": "Biome Preserves",
+  "block.biomepreserves.preserve_jar": "Preserve Jar",
+  "block.biomepreserves.preserve_jar.filled": "%s Preserves",
+  "block.biomepreserves.large_preserve_jar": "Large Preserve Jar",
+  "block.biomepreserves.large_preserve_jar.filled": "Large %s Preserves",
+  "tooltip.biomepreserves.empty": "Place it and open the lid to collect the biome",
+  "tooltip.biomepreserves.filled": "Place it and open the lid to let the biome out",
+  "message.biomepreserves.protected": "This biome can't be jarred or replaced",
+  "message.biomepreserves.same": "This land is already %s",
+  "message.biomepreserves.missing": "The biome in this jar no longer exists: %s",
+  "biomepreserves.configuration.smallRadius": "Small Jar Radius",
+  "biomepreserves.configuration.largeRadius": "Large Jar Radius",
+  "biomepreserves.configuration.ticksPerBlock": "Ticks per Block",
+  "biomepreserves.configuration.collectTicks": "Collecting Time",
+  "biomepreserves.configuration.blocksBelow": "Blocks Below",
+  "biomepreserves.configuration.blocksAbove": "Blocks Above",
+  "biomepreserves.configuration.changeGround": "Change Ground",
+  "biomepreserves.configuration.plantChance": "Plant Chance",
+  "biomepreserves.configuration.keepOldBiome": "Keep Old Biome",
+  "message.biomepreserves.cannot_be_jarred": "This biome can't be kept in a jar"
+}

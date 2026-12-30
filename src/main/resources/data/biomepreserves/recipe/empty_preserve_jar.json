@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "empty_preserve_jar",
+  "ingredients": [
+    {
+      "item": "biomepreserves:preserve_jar"
+    }
+  ],
+  "result": {
+    "id": "biomepreserves:preserve_jar",
+    "count": 1
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "values": {
+    "#minecraft:is_overworld": {
+      "top": "minecraft:grass_block",
+      "under": "minecraft:dirt",
+      "plants": [
+        "minecraft:short_grass",
+        "minecraft:short_grass",
+        "minecraft:dandelion",
+        "minecraft:poppy"
+      ]
+    },
+    "#c:is_desert": {
+      "top": "minecraft:sand",
+      "under": "minecraft:sandstone",
+      "plants": [
+        "minecraft:dead_bush",
+        "minecraft:cactus"
+      ]
+    },
+    "#c:is_badlands": {
+      "top": "minecraft:red_sand",
+      "under": "minecraft:red_sandstone",
+      "plants": [
+        "minecraft:dead_bush",
+        "minecraft:cactus"
+      ]
+    },
+    "#c:is_mushroom": {
+      "top": "minecraft:mycelium",
+      "under": "minecraft:dirt",
+      "plants": [
+        "minecraft:red_mushroom",
+        "minecraft:brown_mushroom"
+      ]
+    },
+    "#c:is_swamp": {
+      "top": "minecraft:grass_block",
+      "under": "minecraft:dirt",
+      "plants": [
+        "minecraft:short_grass",
+        "minecraft:blue_orchid"
+      ]
+    },
+    "#c:is_snowy": {
+      "top": "minecraft:grass_block",
+      "under": "minecraft:dirt",
+      "plants": []
+    },
+    "#minecraft:is_ocean": {
+      "top": "minecraft:sand",
+      "under": "minecraft:sand",
+      "plants": []
+    },
+    "#minecraft:is_beach": {
+      "top": "minecraft:sand",
+      "under": "minecraft:sand",
+      "plants": []
+    },
+    "minecraft:plains": {
+      "top": "minecraft:grass_block",
+      "under": "minecraft:dirt",
+      "plants": [
+        "minecraft:short_grass",
+        "minecraft:short_grass",
+        "minecraft:tall_grass",
+        "minecraft:dandelion",
+        "minecraft:poppy",
+        "minecraft:cornflower",
+        "minecraft:oxeye_daisy",
+        "minecraft:azure_bluet"
+      ]
+    },
+    "minecraft:sunflower_plains": {
+      "top": "minecraft:grass_block",
+      "under": "minecraft:dirt",
+      "plants": [
+        "minecraft:short_grass",
+        "minecraft:sunflower",
+        "minecraft:dandelion"
+      ]
+    },
+    "minecraft:savanna": {
+      "top": "minecraft:grass_block",
+      "under": "minecraft:dirt",
+      "plants": [
+        "minecraft:short_grass",
+        "minecraft:tall_grass"
+      ]
+    },
+    "minecraft:savanna_plateau": {
+      "top": "minecraft:grass_block",
+      "under": "minecraft:dirt",
+      "plants": [
+        "minecraft:short_grass",
+        "minecraft:tall_grass"
+      ]
+    },
+    "minecraft:windswept_savanna": {
+      "top": "minecraft:coarse_dirt",
+      "under": "minecraft:dirt",
+      "plants": [
+        "minecraft:short_grass"
+      ]
+    },
+    "minecraft:flower_forest": {
+      "top": "minecraft:grass_block",
+      "under": "minecraft:dirt",
+      "plants": [
+        "minecraft:allium",
+        "minecraft:azure_bluet",
+        "minecraft:red_tulip",
+        "minecraft:orange_tulip",
+        "minecraft:white_tulip",
+        "minecraft:pink_tulip",
+        "minecraft:oxeye_daisy",
+        "minecraft:cornflower",
+        "minecraft:lily_of_the_valley",
+        "minecraft:lilac",
+        "minecraft:rose_bush",
+        "minecraft:peony"
+      ]
+    },
+    "minecraft:forest": {
+      "top": "minecraft:grass_block",
+      "under": "minecraft:dirt",
+      "plants": [
+        "minecraft:short_grass",
+        "minecraft:dandelion",
+        "minecraft:poppy",
+        "minecraft:lilac",
+        "minecraft:rose_bush"
+      ]
+    },
+    "minecraft:birch_forest": {
+      "top": "minecraft:grass_block",
+      "under": "minecraft:dirt",
+      "plants": [
+        "minecraft:short_grass",
+        "minecraft:lily_of_the_valley",
+        "minecraft:peony"
+      ]
+    },
+    "minecraft:dark_forest": {
+      "top": "minecraft:grass_block",
+      "under": "minecraft:dirt",
+      "plants": [
+        "minecraft:short_grass",
+        "minecraft:red_mushroom",
+        "minecraft:brown_mushroom"
+      ]
+    },
+    "minecraft:meadow": {
+      "top": "minecraft:grass_block",
+      "under": "minecraft:dirt",
+      "plants": [
+        "minecraft:short_grass",
+        "minecraft:tall_grass",
+        "minecraft:allium",
+        "minecraft:azure_bluet",
+        "minecraft:cornflower",
+        "minecraft:oxeye_daisy"
+      ]
+    },
+    "minecraft:cherry_grove": {
+      "top": "minecraft:grass_block",
+      "under": "minecraft:dirt",
+      "plants": [
+        "minecraft:pink_petals",
+        "minecraft:pink_petals",
+        "minecraft:short_grass"
+      ]
+    },
+    "minecraft:taiga": {
+      "top": "minecraft:grass_block",
+      "under": "minecraft:dirt",
+      "plants": [
+        "minecraft:fern",
+        "minecraft:fern",
+        "minecraft:large_fern",
+        "minecraft:sweet_berry_bush"
+      ]
+    },
+    "minecraft:old_growth_pine_taiga": {
+      "top": "minecraft:podzol",
+      "under": "minecraft:dirt",
+      "plants": [
+        "minecraft:fern",
+        "minecraft:large_fern",
+        "minecraft:brown_mushroom"
+      ]
+    },
+    "minecraft:old_growth_spruce_taiga": {
+      "top": "minecraft:podzol",
+      "under": "minecraft:dirt",
+      "plants": [
+        "minecraft:fern",
+        "minecraft:large_fern",
+        "minecraft:brown_mushroom"
+      ]
+    },
+    "minecraft:snowy_taiga": {
+      "top": "minecraft:grass_block",
+      "under": "minecraft:dirt",
+      "plants": [
+        "minecraft:fern"
+      ]
+    },
+    "minecraft:jungle": {
+      "top": "minecraft:grass_block",
+      "under": "minecraft:dirt",
+      "plants": [
+        "minecraft:short_grass",
+        "minecraft:fern",
+        "minecraft:large_fern",
+        "minecraft:bamboo"
+      ]
+    },
+    "minecraft:sparse_jungle": {
+      "top": "minecraft:grass_block",
+      "under": "minecraft:dirt",
+      "plants": [
+        "minecraft:short_grass",
+        "minecraft:fern"
+      ]
+    },
+    "minecraft:bamboo_jungle": {
+      "top": "minecraft:podzol",
+      "under": "minecraft:dirt",
+      "plants": [
+        "minecraft:bamboo",
+        "minecraft:bamboo",
+        "minecraft:fern"
+      ]
+    },
+    "minecraft:mangrove_swamp": {
+      "top": "minecraft:mud",
+      "under": "minecraft:mud",
+      "plants": []
+    },
+    "minecraft:ice_spikes": {
+      "top": "minecraft:snow_block",
+      "under": "minecraft:dirt",
+      "plants": []
+    },
+    "minecraft:frozen_peaks": {
+      "top": "minecraft:snow_block",
+      "under": "minecraft:snow_block",
+      "plants": []
+    },
+    "minecraft:jagged_peaks": {
+      "top": "minecraft:snow_block",
+      "under": "minecraft:snow_block",
+      "plants": []
+    },
+    "minecraft:snowy_slopes": {
+      "top": "minecraft:snow_block",
+      "under": "minecraft:snow_block",
+      "plants": []
+    },
+    "minecraft:snowy_beach": {
+      "top": "minecraft:sand",
+      "under": "minecraft:sand",
+      "plants": []
+    },
+    "minecraft:dappled_forest": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "minecraft:red_shrub"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "minecraft:leaf_litter"
+        }
+      ],
+      "value": {
+        "top": "minecraft:grass_block",
+        "under": "minecraft:dirt",
+        "patch": "minecraft:coarse_dirt",
+        "plants": [
+          "minecraft:short_grass",
+          "minecraft:leaf_litter",
+          "minecraft:leaf_litter",
+          "minecraft:red_shrub",
+          "minecraft:brown_mushroom"
+        ]
+      }
+    },
+    "minecraft:pale_garden": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:item_exists",
+          "item": "minecraft:pale_moss_block"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "minecraft:pale_moss_carpet"
+        },
+        {
+          "type": "neoforge:item_exists",
+          "item": "minecraft:closed_eyeblossom"
+        }
+      ],
+      "value": {
+        "top": "minecraft:grass_block",
+        "under": "minecraft:dirt",
+        "patch": "minecraft:pale_moss_block",
+        "plants": [
+          "minecraft:short_grass",
+          "minecraft:pale_moss_carpet",
+          "minecraft:pale_moss_carpet",
+          "minecraft:closed_eyeblossom"
+        ]
+      }
+    }
+  }
+}

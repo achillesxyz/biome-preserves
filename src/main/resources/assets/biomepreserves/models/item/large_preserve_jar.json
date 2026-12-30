@@ -1,0 +1,30 @@
+{
+  "parent": "biomepreserves:block/large_preserve_jar",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0.36000000000000004,
+        0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ]
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "biomepreserves:filled": 1
+      },
+      "model": "biomepreserves:item/large_preserve_jar_filled"
+    }
+  ]
+}

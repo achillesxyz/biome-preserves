@@ -1,0 +1,23 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="biomepreserves"
+version="${version}"
+displayName="Biome Preserves"
+logoFile="biomepreserves_logo.png"
+description='''
+Jar a biome, carry it home, and open the lid. The new biome spreads out from the jar while the old one is drawn inside, so nothing is ever lost.
+'''
+[[dependencies.biomepreserves]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.biomepreserves]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"
