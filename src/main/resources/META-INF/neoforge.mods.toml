@@ -7,7 +7,7 @@ version="${version}"
 displayName="Biome Preserves"
 logoFile="biomepreserves_logo.png"
 description='''
-Jar a biome, carry it home, and open the lid. The new biome spreads out from the jar while the old one is drawn inside, so nothing is ever lost.
+Draw the life out of a biome, carry it home in a jar, and open the lid to let it spread. The land you took it from is left barren.
 '''
 [[dependencies.biomepreserves]]
 modId="neoforge"
